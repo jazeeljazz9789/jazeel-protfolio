@@ -62,9 +62,12 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    // Default: Forward via FormSubmit server-to-server (no browser CORS or ad-blocker issues)
+    // Default: Forward via FormSubmit server-to-server with timeout
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
     const fsResponse = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
       method: 'POST',
+      signal: controller.signal,
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
@@ -78,7 +81,7 @@ module.exports = async function handler(req, res) {
         _template: 'table',
         _captcha: 'false'
       })
-    });
+    }).finally(() => clearTimeout(timer));
 
     const fsData = await fsResponse.json().catch(() => ({}));
 
