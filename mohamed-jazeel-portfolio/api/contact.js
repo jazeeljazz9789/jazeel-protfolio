@@ -58,7 +58,34 @@ module.exports = async function handler(req, res) {
           return res.status(200).json({ success: true, via: 'resend' });
         }
       } catch (e) {
-        console.warn('Resend failed, falling back to FormSubmit:', e);
+        console.warn('Resend failed, falling back to Web3Forms/FormSubmit:', e);
+      }
+    }
+
+    // Optional: Web3Forms support if WEB3FORMS_KEY is set in Vercel Environment Variables
+    const web3key = process.env.WEB3FORMS_KEY || body.access_key;
+    if (web3key) {
+      try {
+        const w3Response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: web3key,
+            name,
+            email,
+            message,
+            subject: `Portfolio Message from ${name}`
+          })
+        });
+        const w3Data = await w3Response.json();
+        if (w3Data && (w3Data.success === true || w3Data.success === 'true')) {
+          return res.status(200).json({ success: true, via: 'web3forms' });
+        }
+      } catch (e) {
+        console.warn('Web3Forms failed:', e);
       }
     }
 
