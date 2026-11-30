@@ -1,0 +1,12 @@
+{
+  "name": "mohamed-jazeel-portfolio",
+  "version": "1.0.0",
+  "description": "Mohamed Jazeel - Full Stack Developer Portfolio",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["portfolio", "developer", "fullstack"],
+  "author": "Mohamed Jazeel",
+  "license": "MIT"
+}
