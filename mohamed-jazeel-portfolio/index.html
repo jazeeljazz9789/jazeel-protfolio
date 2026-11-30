@@ -666,11 +666,17 @@
             border: 1px solid var(--line);
             border-radius: 22px;
             background: linear-gradient(160deg, rgba(255, 42, 18, .34), rgba(255, 42, 18, .08));
-            box-shadow: 0 0 60px rgba(255, 42, 18, .25)
+            box-shadow: 0 0 60px rgba(255, 42, 18, .25);
+            overflow: hidden;
         }
 
         .st {
-            padding: 34px 28px
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            min-width: 0;
+            box-sizing: border-box;
         }
 
         .st+.st {
@@ -679,27 +685,30 @@
 
         .st b {
             display: block;
-            font: 900 clamp(34px, 6vw, 72px)/1 var(--d);
-            font-variant-numeric: tabular-nums
+            font: 900 clamp(32px, 5.5vw, 68px)/1 var(--d);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -.02em;
         }
 
         .st i {
             display: block;
             width: 0;
             height: 3px;
-            margin: 12px 0;
+            margin: 12px 0 14px;
             background: var(--red);
             box-shadow: 0 0 12px var(--red);
             transition: width 1s .4s
         }
 
         .st.in i {
-            width: 26px
+            width: 28px
         }
 
         .st span {
-            font: 700 10px var(--d);
-            color: var(--mute)
+            display: block;
+            font: 700 clamp(8px, 1vw, 10.5px)/1.5 var(--d);
+            color: var(--mute);
+            letter-spacing: .02em;
         }
 
         /* projects */
@@ -1583,6 +1592,42 @@
             .arw {
                 display: none
             }
+
+            .panel {
+                border-radius: 18px;
+            }
+
+            .st {
+                padding: 24px 14px;
+            }
+
+            .st b {
+                font-size: clamp(26px, 6vw, 36px);
+            }
+
+            .st i {
+                margin: 10px 0 12px;
+            }
+
+            .st.in i {
+                width: 20px;
+            }
+
+            .st span {
+                font-size: clamp(7.5px, 2.1vw, 9.5px);
+                line-height: 1.45;
+            }
+        }
+
+        @media(max-width:420px) {
+            .st {
+                padding: 20px 8px;
+            }
+
+            .st span {
+                font-size: 7.5px;
+                letter-spacing: 0;
+            }
         }
 
         @media(prefers-reduced-motion:reduce) {
@@ -1658,9 +1703,9 @@
 
         <div class="stats scene">
             <div class="panel">
-                <div class="st"><b data-n="2">0</b><i></i><span>LIVE DEPLOYED PROJECTS</span></div>
-                <div class="st"><b data-n="3">0</b><i></i><span>FULL-STACK PROJECTS</span></div>
-                <div class="st"><b data-n="15" data-s="+">0</b><i></i><span>TECHNOLOGIES USED</span></div>
+                <div class="st"><b data-n="2">0</b><i></i><span>LIVE<br>DEPLOYED<br>PROJECTS</span></div>
+                <div class="st"><b data-n="3">0</b><i></i><span>FULL-STACK<br>WEB<br>PROJECTS</span></div>
+                <div class="st"><b data-n="15" data-s="+">0</b><i></i><span>TECHNOLOGIES<br>&amp; TOOLS<br>USED</span></div>
             </div>
         </div>
 
